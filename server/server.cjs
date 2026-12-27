@@ -33,7 +33,7 @@ async function handle(req, res) {
   });
 }
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 10000;
 
 http.createServer((req, res) => handle(req, res).catch(e => {
   console.error(e);
