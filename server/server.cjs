@@ -33,8 +33,12 @@ async function handle(req, res) {
   });
 }
 
+const PORT = process.env.PORT || 3000;
+
 http.createServer((req, res) => handle(req, res).catch(e => {
   console.error(e);
   if (!res.headersSent) res.writeHead(500);
   res.end();
-})).listen(3000, () => console.log('Aurelia Hotel running on port 3000'));
+})).listen(PORT, '0.0.0.0', () => {
+  console.log(`Aurelia Hotel running on port ${PORT}`);
+});
